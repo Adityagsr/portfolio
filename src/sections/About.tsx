@@ -43,7 +43,7 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="text-3xl md:text-5xl font-heading font-bold"
         >
-          About GSR Aditya
+          About GSR ADITYA
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
@@ -56,7 +56,7 @@ export default function About() {
       </div>
 
       {/* Bento Grid */}
-      <motion.div 
+      <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
@@ -64,7 +64,7 @@ export default function About() {
         className="grid grid-cols-1 md:grid-cols-3 gap-6"
       >
         {/* Large Profile Summary Card */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="md:col-span-2 glass-card p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between min-h-[300px]"
         >
@@ -77,8 +77,8 @@ export default function About() {
               The Mission: Seamless Hardware-Software Harmony
             </h3>
             <p className="text-neutral-400 leading-relaxed font-light text-sm md:text-base">
-              I am a results-driven Mobile Engineer who thrives on bridging the gap between high-level user interfaces and raw device hardware. 
-              My journey is rooted in developing mission-critical apps: from Continuous Glucose Monitoring (CGM) systems tracking life-saving patient metrics to 
+              I am a results-driven Mobile Engineer who thrives on bridging the gap between high-level user interfaces and raw device hardware.
+              My journey is rooted in developing mission-critical apps: from Continuous Glucose Monitoring (CGM) systems tracking life-saving patient metrics to
               E-bike companions managing real-time vehicle telemetry over secure BLE protocols.
             </p>
           </div>
@@ -88,7 +88,7 @@ export default function About() {
         </motion.div>
 
         {/* Stats Column */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="grid grid-rows-3 gap-4"
         >
@@ -96,7 +96,7 @@ export default function About() {
           <div className="glass-card p-6 rounded-2xl flex items-center justify-between">
             <div>
               <p className="text-neutral-500 text-xs uppercase tracking-wider font-semibold">Experience</p>
-              <h4 className="text-2xl md:text-3xl font-heading font-bold text-neutral-100 mt-1">5+ Years</h4>
+              <h4 className="text-2xl md:text-3xl font-heading font-bold text-neutral-100 mt-1">5 Years</h4>
             </div>
             <Award className="w-6 h-6 text-purple-400" />
           </div>
@@ -121,7 +121,7 @@ export default function About() {
         </motion.div>
 
         {/* Philosophy Card */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="glass-card p-8 rounded-3xl flex flex-col justify-between"
         >
@@ -138,7 +138,7 @@ export default function About() {
         </motion.div>
 
         {/* Education Card */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="md:col-span-2 glass-card p-8 rounded-3xl flex flex-col justify-between"
         >

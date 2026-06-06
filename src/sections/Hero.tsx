@@ -4,7 +4,7 @@ import Magnetic from '../components/Magnetic';
 
 export default function Hero() {
   const nameLetters = "GSR ADITYA".split("");
-  
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -30,24 +30,24 @@ export default function Hero() {
   };
 
   return (
-    <section 
-      id="hero" 
+    <section
+      id="hero"
       className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden py-24"
     >
       {/* Background Ambient Glows */}
-      <div 
-        className="glow-spot bg-blue-600 top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 animate-glow" 
+      <div
+        className="glow-spot bg-blue-600 top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 animate-glow"
         style={{ animationDelay: '0s' }}
       />
-      <div 
-        className="glow-spot bg-purple-600 bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 animate-glow" 
+      <div
+        className="glow-spot bg-purple-600 bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 animate-glow"
         style={{ animationDelay: '3s' }}
       />
-      
+
       {/* Scroll indicator line */}
       <div className="absolute left-1/2 bottom-10 -translate-x-1/2 flex flex-col items-center gap-2 no-print">
         <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-medium">Scroll to explore</span>
-        <motion.div 
+        <motion.div
           className="w-[1.5px] h-12 bg-gradient-to-b from-neutral-500 to-transparent"
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
@@ -56,7 +56,7 @@ export default function Hero() {
 
       <div className="z-10 max-w-5xl flex flex-col items-center">
         {/* Modern Micro-Badge */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1, duration: 0.6 }}
@@ -67,7 +67,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Big Apple-Style Title */}
-        <motion.h1 
+        <motion.h1
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -104,7 +104,7 @@ export default function Hero() {
           transition={{ delay: 1.5, duration: 1 }}
           className="mt-6 text-sm sm:text-base md:text-lg max-w-2xl text-neutral-400 leading-relaxed font-light px-4"
         >
-          I am a <strong>Senior Mobile Engineer</strong> with 5+ years of experience building production-scale Android ecosystems. 
+          I am a <strong>Senior Mobile Engineer</strong> with 5 years of experience building production-scale Android ecosystems.
           I specialize in BLE telemetry, real-time sensor processing, offline synchronization, ML-based features, and native JNI stability.
         </motion.p>
 

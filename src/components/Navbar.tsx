@@ -6,6 +6,7 @@ import Magnetic from './Magnetic';
 interface NavbarProps {
   darkMode: boolean;
   toggleDarkMode: () => void;
+  enableLabs: boolean;
 }
 
 const navItems = [
@@ -18,7 +19,7 @@ const navItems = [
   { id: 'contact', label: 'Contact', icon: MessageSquare },
 ];
 
-export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
+export default function Navbar({ darkMode, toggleDarkMode, enableLabs }: NavbarProps) {
   const [activeSection, setActiveSection] = useState('hero');
   const [scrolled, setScrolled] = useState(false);
 
@@ -55,16 +56,15 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
 
   return (
     <motion.header
-      className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled ? 'top-4' : 'top-6'
-      } flex justify-center px-4 no-print`}
+      className={`fixed left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'top-4' : 'top-6'
+        } flex justify-center px-4 no-print`}
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.2, type: 'spring', stiffness: 120, damping: 20 }}
     >
       <div className="glass-nav px-3 py-2.5 md:px-6 md:py-3 rounded-full flex items-center justify-between gap-4 max-w-4xl w-full shadow-2xl transition-all">
         {/* Logo / Brand */}
-        <span 
+        <span
           onClick={() => scrollToSection('hero')}
           className="text-base md:text-lg font-heading font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400 cursor-pointer tracking-tight pl-2"
         >
@@ -76,19 +76,20 @@ export default function Navbar({ darkMode, toggleDarkMode }: NavbarProps) {
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
-            
-            // Skip "Labs" in the mobile navigation to save space if needed, or keep brief labels
+
+            // Hide Labs section entirely when enableLabs is false
+            if (item.id === 'innovation' && !enableLabs) return null;
+            // Also skip on small screens if enabled
             if (item.id === 'innovation' && window.innerWidth < 640) return null;
 
             return (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`relative px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium transition-colors flex items-center gap-1.5 ${
-                  isActive 
-                    ? 'text-neutral-100' 
-                    : 'text-neutral-400 hover:text-neutral-200'
-                }`}
+                className={`relative px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-medium transition-colors flex items-center gap-1.5 ${isActive
+                  ? 'text-neutral-100'
+                  : 'text-neutral-400 hover:text-neutral-200'
+                  }`}
               >
                 {isActive && (
                   <motion.div

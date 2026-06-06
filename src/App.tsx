@@ -9,6 +9,8 @@ import Experience from './sections/Experience';
 import Innovation from './sections/Innovation';
 import Contact from './sections/Contact';
 
+const enableLabs = false; // Set to true to enable the Innovation/Labs section
+
 function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -36,31 +38,30 @@ function App() {
   }, [darkMode]);
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 ${
-      darkMode 
-        ? 'bg-[#050505] text-neutral-100' 
-        : 'bg-[#f5f5f7] text-neutral-900'
-    }`}>
+    <div className={`min-h-screen transition-colors duration-500 ${darkMode
+      ? 'bg-[#050505] text-neutral-100'
+      : 'bg-[#f5f5f7] text-neutral-900'
+      }`}>
       {/* Scroll Progress Bar */}
-      <div 
-        className="scroll-progress no-print" 
+      <div
+        className="scroll-progress no-print"
         style={{ transform: `scaleX(${scrollProgress})` }}
       />
 
       {/* Interactive Core Overlays */}
       <CustomCursor />
-      <Navbar darkMode={darkMode} toggleDarkMode={() => setDarkMode(!darkMode)} />
+      <Navbar darkMode={darkMode} toggleDarkMode={() => setDarkMode(!darkMode)} enableLabs={enableLabs} />
 
       {/* Main Pages Integration */}
       <main className="w-full relative">
         <Hero />
-        
+
         <div className="relative z-10 space-y-12">
           <About />
           <Skills />
           <Projects />
           <Experience />
-          <Innovation />
+          {enableLabs && <Innovation />}
           <Contact />
         </div>
       </main>
